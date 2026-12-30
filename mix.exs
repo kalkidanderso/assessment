@@ -1,4 +1,3 @@
-# mix.exs
 defmodule Assessment.MixProject do
   use Mix.Project
 
@@ -14,6 +13,9 @@ defmodule Assessment.MixProject do
     ]
   end
 
+  # Configuration for the OTP application.
+  #
+  # Type `mix help compile.app` for more information.
   def application do
     [
       mod: {Assessment.Application, []},
@@ -21,10 +23,14 @@ defmodule Assessment.MixProject do
     ]
   end
 
+  # Specifies which paths to compile per environment.
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_), do: ["lib"]
 
-  defp deps do
+  # Specifies your project dependencies.
+  #
+  # Type `mix help deps` for examples and options.
+   defp deps do
     [
       {:phoenix, "~> 1.7.21"},
       {:phoenix_html, "~> 4.1"},
@@ -49,16 +55,30 @@ defmodule Assessment.MixProject do
     ]
   end
 
- defp aliases do
-  [
-    setup: ["deps.get", "assets.setup", "assets.build"],
-    "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
-    "assets.build": ["tailwind assessment", "esbuild assessment"],
-    "assets.deploy": [
-      "tailwind assessment --minify",
-      "esbuild assessment --minify",
-      "phx.digest"
+  # Aliases are shortcuts or tasks specific to the current project.
+  # For example, to install project dependencies and perform other setup tasks, run:
+  #
+  #     $ mix setup
+  #
+  # See the documentation for `Mix` for more info on aliases.
+  defp aliases do
+    [
+      setup: ["deps.get", "assets.setup", "assets.build"],
+      "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
+      "assets.build": ["tailwind assessment", "esbuild assessment"],
+      "assets.deploy": [
+        "tailwind assessment --minify",
+        "esbuild assessment --minify",
+        "phx.digest"
+      ]
     ]
-  ]
+  end
+
+  defp deps do
+  [
+    {:earmark, "~> 1.4"},       # Markdown processing
+    {:html_sanitize_ex, "~> 1.4"}, # HTML sanitization
+    {:pdf_generator, "~> 0.6.0"} # PDF generation
+  ] ++ deps()
 end
 end
